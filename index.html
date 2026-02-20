@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une petite question...</title>
+    <style>
+        /* --- CSS : Le Design --- */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e3f2fd; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Empêche le scroll si le bouton sort de l'écran */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 { color: #d63384; font-size: 1.5rem; }
+
+        .gif-container img {
+            width: 200px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative; /* Important pour le mouvement du bouton Non */
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn { background-color: #4caf50; color: white; }
+        #yesBtn:hover { transform: scale(1.1); background-color: #45a049; }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            /* On laisse le navigateur gérer sa position initiale */
+            position: relative; 
+            z-index: 999; /* Pour qu'il passe au-dessus du reste quand il bouge */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="content">
+            <div class="gif-container">
+                <img id="statusGif" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHFtemk5ZjlkaW5kZ29kbTJvamJqM2RpamN0YTVocXIzNzFlenIwcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TL0h9l7hdotF1O3pCv/giphy.gif" alt="Cute Panda">
+            </div>
+            <h1 id="question">Bon d'achat pour un plateau winter ce soir ✨</h1>
+            
+            <div class="buttons">
+                <button id="yesBtn">OUI !</button>
+                <button id="noBtn">Non</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        /* --- JAVASCRIPT : L'Interaction --- */
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const statusGif = document.getElementById('statusGif');
+
+        // 1. Faire fuir le bouton "Non"
+        const moveButton = () => {
+            // Calcul de positions aléatoires
+            // On retire la taille du bouton pour qu'il ne sorte pas de l'écran
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed'; // On le sort du flux normal
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        noBtn.addEventListener('mouseover', moveButton); // Pour ordinateur
+        noBtn.addEventListener('touchstart', moveButton); // Pour mobile
+
+        // 2. Action quand on clique sur "Oui"
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "C'est noté ! À ce soir :)";
+            statusGif.src = "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmx3ejV3aXc3d2o1M2J1MmNlbzFrdzQ0ZmQ3ZnR2c3VkZ3N1ZWF5MyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MziKDo6gO7x8A/giphy.gif"; // Nouveau GIF
+            noBtn.style.display = 'none'; // On cache le bouton Non
+            
+            // Explosion de confettis !
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        });
+    </script>
+</body>
+</html>
